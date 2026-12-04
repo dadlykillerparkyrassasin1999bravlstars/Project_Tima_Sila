@@ -90,6 +90,9 @@ function saveData(key, value) {
 }
 
 let profile = loadData("profile", null);
+if (profile && !["Мужской", "Женский"].includes(profile.gender)) {
+    profile.gender = "";
+}
 let history = loadData("history", []);
 let likedRecipes = loadData("likes", []);
 
